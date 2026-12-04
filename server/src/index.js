@@ -1,0 +1,12 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import api from './routes/api.js';
+const app=express();
+app.use(cors({origin:process.env.CLIENT_ORIGIN||'http://localhost:5173'}));
+app.use(express.json({limit:'1mb'}));
+app.get('/api/health',(_req,res)=>res.json({ok:true,name:'Visual SQL Studio API'}));
+app.use('/api',api);
+app.use((err,_req,res,_next)=>res.status(500).json({error:err.message||'Unexpected server error'}));
+const port=process.env.PORT||5000;
+app.listen(port,()=>console.log(`Visual SQL Studio API running on http://localhost:${port}`));
